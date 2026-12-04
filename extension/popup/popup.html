@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lizard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="22" height="22">
+    <strong>Lizard</strong>
+    <small id="version"></small>
+  </header>
+
+  <section class="setup" id="setup"></section>
+
+  <section class="stats" aria-label="Usage">
+    <div class="col"><div class="h">Today</div><div id="today"></div></div>
+    <div class="col"><div class="h">All time</div><div id="alltime"></div></div>
+  </section>
+
+  <section class="last" id="last"></section>
+
+  <footer>
+    <button type="button" id="dashboard" class="primary">Open dashboard</button>
+    <button type="button" id="settings">Settings</button>
+  </footer>
+
+  <script src="../src/pricing.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

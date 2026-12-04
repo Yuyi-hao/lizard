@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lizard: Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="" width="36" height="36">
+        <div>
+          <h1>Dashboard <small id="version"></small></h1>
+          <p class="sub">Usage, settings and every analysis saved in this browser.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="exportBtn">Export</button>
+        <label class="btn" for="importFile">Import</label>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button type="button" id="settingsBtn" class="primary">Settings</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Totals"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="chartTitle">Tokens per day</h2>
+        <div class="seg" role="group" aria-label="Date range">
+          <button type="button" data-range="7">7 days</button>
+          <button type="button" data-range="30" class="on">30 days</button>
+          <button type="button" data-range="90">90 days</button>
+        </div>
+      </div>
+      <div id="chart" class="chart"></div>
+      <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>Current settings</h2><button type="button" class="link" id="editSettings">Edit</button></div>
+        <dl id="settingsList" class="kv"></dl>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>By model</h2><span class="muted" id="modelNote">all time</span></div>
+        <div class="table-wrap"><table class="tbl" id="modelTable"></table></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Saved analyses <span class="muted" id="savedCount"></span></h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="Search problem, tag, language, model…" aria-label="Search saved analyses">
+          <select id="verdictFilter" aria-label="Verdict">
+            <option value="">All verdicts</option>
+            <option value="accepted">Accepted</option>
+            <option value="failed">Not accepted</option>
+          </select>
+          <select id="sortBy" aria-label="Sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="problem">Problem A–Z</option>
+            <option value="cost">Highest cost</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted small">Saved analyses load automatically when you reopen the same submission on LeetCode (no tokens used).</p>
+      <div class="table-wrap"><table class="tbl" id="savedTable"></table></div>
+      <div class="foot-actions"><button type="button" id="clearSaved" class="danger ghost">Delete all saved analyses</button></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Recent requests</h2><span class="muted">last 20, including ones that failed to parse</span></div>
+      <div class="table-wrap"><table class="tbl" id="logTable"></table></div>
+      <div class="foot-actions"><button type="button" id="resetUsage" class="danger ghost">Reset usage statistics</button></div>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-head">
+      <div>
+        <h2 id="viewerTitle"></h2>
+        <div class="muted small" id="viewerSub"></div>
+      </div>
+      <div class="viewer-actions">
+        <a id="viewerOpen" class="btn" target="_blank" rel="noopener">Open on LeetCode</a>
+        <button type="button" id="viewerClose" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div id="viewerHost"></div>
+  </dialog>
+
+  <script src="../src/pricing.js"></script>
+  <script src="../src/charts.js"></script>
+  <script src="../src/styles.js"></script>
+  <script src="../src/render.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
